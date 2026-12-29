@@ -17,3 +17,5 @@ backend/uploads/
 # Environment secrets
 .env
 .env.*
+# Maven generated files
+backend/target/
