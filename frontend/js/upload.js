@@ -1,3 +1,4 @@
+
 /*====================================================
         upload.js
         V-GRT Cloud Security System
@@ -14,222 +15,221 @@ document.addEventListener("DOMContentLoaded", () => {
     const fileSize = document.getElementById("fileSize");
 
     const uploadForm = document.getElementById("uploadForm");
-
     const progressBar = document.getElementById("progressBar");
 
     let currentFile = null;
+    let uploading = false;
 
-    /*==============================
-            Browse Button
-    ==============================*/
+    const MAX_SIZE = 50 * 1024 * 1024;
 
+    // Browse button
     browseBtn.addEventListener("click", () => {
-
         fileInput.click();
-
     });
 
-    /*==============================
-            File Selected
-    ==============================*/
+    // Validate and display selected file
+    function selectFile(file) {
 
-    fileInput.addEventListener("change", () => {
+        if (!file) return;
 
-        if (fileInput.files.length > 0) {
-
-            currentFile = fileInput.files[0];
-
-            showFile(currentFile);
-
+        if (file.size > MAX_SIZE) {
+            alert("Maximum upload size is 50 MB.");
+            fileInput.value = "";
+            currentFile = null;
+            selectedFile.textContent = "No file selected";
+            fileName.value = "";
+            fileSize.value = "";
+            return;
         }
 
+        currentFile = file;
+        fileInput.files = fileInput.files;
+
+        showFile(file);
+    }
+
+    // File selection
+    fileInput.addEventListener("change", () => {
+        if (fileInput.files.length > 0) {
+            selectFile(fileInput.files[0]);
+        }
     });
 
-    /*==============================
-            Drag Events
-    ==============================*/
-
-    ["dragenter", "dragover"].forEach(event => {
-
-        dropArea.addEventListener(event, (e) => {
-
+    // Drag and drop
+    ["dragenter", "dragover"].forEach(eventName => {
+        dropArea.addEventListener(eventName, e => {
             e.preventDefault();
-
             dropArea.classList.add("dragover");
-
         });
-
     });
 
-    ["dragleave", "drop"].forEach(event => {
-
-        dropArea.addEventListener(event, () => {
-
+    ["dragleave", "drop"].forEach(eventName => {
+        dropArea.addEventListener(eventName, () => {
             dropArea.classList.remove("dragover");
-
         });
-
     });
 
-    dropArea.addEventListener("drop", (e) => {
-
+    dropArea.addEventListener("drop", e => {
         e.preventDefault();
 
         if (e.dataTransfer.files.length > 0) {
 
-            currentFile = e.dataTransfer.files[0];
+            const file = e.dataTransfer.files[0];
 
-            fileInput.files = e.dataTransfer.files;
+            if (file.size > MAX_SIZE) {
+                alert("Maximum upload size is 50 MB.");
+                return;
+            }
 
-            showFile(currentFile);
+            currentFile = file;
 
+            const transfer = new DataTransfer();
+            transfer.items.add(file);
+            fileInput.files = transfer.files;
+
+            showFile(file);
         }
-
     });
 
-    /*==============================
-            Upload Form
-    ==============================*/
-
-   uploadForm.addEventListener("submit", (e) => {
-
-    if (!currentFile) {
+    // Upload actual file to Java backend
+    uploadForm.addEventListener("submit", e => {
 
         e.preventDefault();
 
-        alert("Please select a file.");
+        if (uploading) return;
 
-        return;
-    }
+        if (!currentFile) {
+            alert("Please select a file.");
+            return;
+        }
 
-    console.log("Submitting form...");
-});
+        const formData = new FormData(uploadForm);
 
-    /*==============================
-            Reset Form
-    ==============================*/
+        // Ensure the file is included even if the input has no name.
+        const fileFieldName = fileInput.name || "file";
+        formData.set(fileFieldName, currentFile);
 
+        const xhr = new XMLHttpRequest();
+
+        uploading = true;
+
+        const submitButton = uploadForm.querySelector(
+            'button[type="submit"], input[type="submit"]'
+        );
+
+        if (submitButton) {
+            submitButton.disabled = true;
+        }
+
+        progressBar.style.width = "0%";
+        progressBar.textContent = "0%";
+
+        // Upload progress
+        xhr.upload.addEventListener("progress", e => {
+
+            if (e.lengthComputable) {
+
+                const progress = Math.round(
+                    (e.loaded / e.total) * 100
+                );
+
+                progressBar.style.width = progress + "%";
+                progressBar.textContent = progress + "%";
+            }
+        });
+
+        xhr.onload = () => {
+
+            uploading = false;
+
+            if (submitButton) {
+                submitButton.disabled = false;
+            }
+
+            if (xhr.status >= 200 && xhr.status < 300) {
+
+                progressBar.style.width = "100%";
+                progressBar.textContent = "100%";
+
+                alert("File upload request completed successfully.");
+
+                uploadForm.reset();
+
+            } else {
+
+                alert(
+                    "Upload failed. Server response: " +
+                    xhr.status
+                );
+            }
+        };
+
+        xhr.onerror = () => {
+
+            uploading = false;
+
+            if (submitButton) {
+                submitButton.disabled = false;
+            }
+
+            alert("Unable to connect to the server. Please try again.");
+        };
+
+        xhr.open("POST", "/UploadServlet", true);
+
+        // Do not manually set Content-Type.
+        // XMLHttpRequest sets the multipart boundary automatically.
+        xhr.send(formData);
+    });
+
+    // Reset form
     uploadForm.addEventListener("reset", () => {
 
         progressBar.style.width = "0%";
-        progressBar.innerHTML = "0%";
+        progressBar.textContent = "0%";
 
-        selectedFile.innerHTML = "No file selected";
+        selectedFile.textContent = "No file selected";
 
         fileName.value = "";
         fileSize.value = "";
 
         currentFile = null;
-
     });
+
+    // Logout
+    document.querySelectorAll("a").forEach(link => {
+
+        if (link.textContent.trim() === "Logout") {
+
+            link.addEventListener("click", e => {
+
+                e.preventDefault();
+
+                if (confirm("Logout from your account?")) {
+                    window.location.href = "/LogoutServlet";
+                }
+            });
+        }
+    });
+
+    console.log("V-GRT Secure Upload Module Loaded Successfully.");
 
 });
 
-/*====================================
-        Display File Details
-====================================*/
-
+// Display file information
 function showFile(file) {
 
-    document.getElementById("selectedFile").innerHTML = file.name;
+    document.getElementById("selectedFile").textContent =
+        file.name;
 
-    document.getElementById("fileName").value = file.name;
+    document.getElementById("fileName").value =
+        file.name;
 
     document.getElementById("fileSize").value =
         formatSize(file.size);
-
 }
 
-/*====================================
-        Upload Animation
-====================================*/
-
-/*====================================
-        Upload Animation
-====================================*/
-
-function uploadAnimation() {
-
-    const progressBar =
-        document.getElementById("progressBar");
-
-    const encryption =
-        document.getElementById("encryption").value;
-
-    let progress = 0;
-
-    progressBar.style.width = "0%";
-    progressBar.innerHTML = "0%";
-
-    const timer = setInterval(() => {
-
-        progress++;
-
-        progressBar.style.width =
-            progress + "%";
-
-        progressBar.innerHTML =
-            progress + "%";
-if (progress >= 100) {
-
-    clearInterval(timer);
-
-    const fileName =
-        document.getElementById("fileName").value;
-
-    const fileSize =
-        document.getElementById("fileSize").value;
-
-    let uploadedFiles =
-        JSON.parse(
-            localStorage.getItem("uploadedFiles")
-        ) || [];
-const exists = uploadedFiles.some(
-    file => file.fileName.toLowerCase() === fileName.toLowerCase()
-);
-
-if (exists) {
-
-    alert(
-        "File already exists.\n\nPlease rename the file or delete the existing one."
-    );
-
-    return;
-}
-    uploadedFiles.push({
-
-        fileName: fileName,
-        fileSize: fileSize,
-        encryption: encryption,
-        uploadDate: new Date().toLocaleString()
-
-    });
-
-    localStorage.setItem(
-        "uploadedFiles",
-        JSON.stringify(uploadedFiles)
-    );
-
-    setTimeout(() => {
-
-        alert(
-            "File encrypted using " +
-            encryption +
-            " and uploaded successfully!"
-        );
-
-    }, 300);
-
-}
-
-    }, 35);
-
-}
-
-/*====================================
-        Format File Size
-====================================*/
-
+// Format file size
 function formatSize(bytes) {
 
     if (bytes < 1024)
@@ -242,85 +242,4 @@ function formatSize(bytes) {
         return (bytes / 1048576).toFixed(2) + " MB";
 
     return (bytes / 1073741824).toFixed(2) + " GB";
-
 }
-
-/*====================================
-        Prevent Large Files
-====================================*/
-
-document.addEventListener("change", (e) => {
-
-    if (e.target.id === "fileInput") {
-
-        const file = e.target.files[0];
-
-        if (!file)
-            return;
-
-        const maxSize = 50 * 1024 * 1024;
-
-        if (file.size > maxSize) {
-
-            alert("Maximum upload size is 50 MB.");
-
-            e.target.value = "";
-
-            document.getElementById("selectedFile").innerHTML =
-                "No file selected";
-
-            document.getElementById("fileName").value = "";
-
-            document.getElementById("fileSize").value = "";
-
-        }
-
-    }
-
-});
-
-/*====================================
-        Login Protection
-====================================*/
-
-
-
-/*====================================
-        Logout
-====================================*/
-
-function logout() {
-
-    if (confirm("Logout from your account?")) {
-
-        sessionStorage.clear();
-
-        window.location.href = "login.html";
-
-    }
-
-}
-
-document.querySelectorAll("a").forEach(link => {
-
-    if (link.textContent.trim() === "Logout") {
-
-        link.addEventListener("click", (e) => {
-
-            e.preventDefault();
-
-            logout();
-
-        });
-
-    }
-
-});
-
-/*====================================
-        Console Message
-====================================*/
-
-console.log(
-    "V-GRT Secure Upload Module Loaded Successfully."
-);
