@@ -1,3 +1,4 @@
+
 package util;
 
 import java.sql.Connection;
@@ -6,51 +7,38 @@ import java.sql.SQLException;
 
 public class DBConnection {
 
-    private static final String URL =
-            "jdbc:mysql://localhost:3306/cloud_security_db";
-
-    private static final String USER =
-            "root";
-
-    private static final String PASSWORD =
-            "root";
-
-    @SuppressWarnings("CallToPrintStackTrace")
     public static Connection getConnection() {
+
+        // Read database settings from environment variables
+        String host = System.getenv("DB_HOST");
+        String user = System.getenv("DB_USER");
+        String password = System.getenv("DB_PASSWORD");
+
+        if (host == null || user == null || password == null) {
+            System.out.println("Database settings are missing!");
+            return null;
+        }
+
+        // TiDB Cloud connection
+        String url = "jdbc:mysql://" + host
+                + ":4000/cloud_security_db"
+                + "?sslMode=VERIFY_IDENTITY";
 
         try {
 
-            Class.forName(
-                    "com.mysql.cj.jdbc.Driver"
+            Class.forName("com.mysql.cj.jdbc.Driver");
+
+            Connection con = DriverManager.getConnection(
+                    url, user, password
             );
 
-            Connection con =
-                    DriverManager.getConnection(
-                            URL,
-                            USER,
-                            PASSWORD
-                    );
-
-            System.out.println(
-                    "Database Connected Successfully"
-            );
+            System.out.println("TiDB Cloud Connected Successfully!");
 
             return con;
 
-        } catch (ClassNotFoundException e) {
+        } catch (ClassNotFoundException | SQLException e) {
 
-            System.out.println(
-                    "MySQL Driver Not Found"
-            );
-
-            e.printStackTrace();
-
-        } catch (SQLException e) {
-
-            System.out.println(
-                    "Database Connection Failed"
-            );
-
+            System.out.println("Database Connection Failed!");
             e.printStackTrace();
 
         }
