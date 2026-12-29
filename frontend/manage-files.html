@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Manage Files | V-GRT Cloud Security</title>
+
+    <link rel="stylesheet"
+          href="css/manage-files.css">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+
+<body>
+
+<!--==================================
+            NAVBAR
+===================================-->
+
+<nav class="navbar">
+
+    <div class="logo">
+
+        <i class="fa-solid fa-cloud"></i>
+
+        <h2>V-GRT Cloud</h2>
+
+    </div>
+
+    <ul>
+
+        <li>
+            <a href="AuthorDashboard">
+                Dashboard
+            </a>
+        </li>
+
+        <li>
+            <a class="active" href="#">
+                Manage Files
+            </a>
+        </li>
+
+       
+        <li>
+            <a href="client-requests.html">
+                Requests
+            </a>
+        </li>
+
+        <li>
+            <a href="LogoutServlet"
+               id="logoutLink">
+                Logout
+            </a>
+        </li>
+
+    </ul>
+
+</nav>
+
+<!--==================================
+            PAGE HEADER
+===================================-->
+
+<section class="page-header">
+
+    <h1>
+
+        File Management Center
+
+    </h1>
+
+    <p>
+
+        Manage uploaded files,
+        encryption status,
+        and secure cloud storage.
+
+    </p>
+
+</section>
+
+<!--==================================
+            SEARCH PANEL
+===================================-->
+
+<section class="search-section">
+
+    <div class="search-box">
+
+        <input
+            type="text"
+            id="fileSearch"
+            placeholder="Search file name...">
+
+        <button id="searchBtn">
+
+            <i class="fa-solid fa-magnifying-glass"></i>
+
+            Search
+
+        </button>
+
+    </div>
+
+</section>
+
+<!--==================================
+            FILE TABLE
+===================================-->
+
+<section class="files-table-section">
+
+    <h2>
+
+        <i class="fa-solid fa-folder-open"></i>
+
+        Uploaded Files
+
+    </h2>
+
+    <div class="table-container">
+
+        <table id="filesTable">
+
+            <thead>
+
+                <tr>
+
+                    <th>File Name</th>
+
+                    <th>Owner</th>
+
+                    <th>Size</th>
+
+                    <th>Encryption</th>
+
+                    <th>Status</th>
+
+                    <th>Actions</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody id="fileTableBody">
+
+                <!-- Files loaded dynamically -->
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+<!--==================================
+            UPLOAD PANEL
+===================================-->
+
+<section class="upload-panel">
+
+    <h2>
+
+        <i class="fa-solid fa-upload"></i>
+
+        Upload New File
+
+    </h2>
+
+    <form id="uploadForm">
+
+        <input
+            type="file"
+            id="fileInput"
+            required>
+
+        <button type="submit">
+
+            Upload File
+
+        </button>
+
+    </form>
+
+</section>
+
+<!--==================================
+            FOOTER
+===================================-->
+
+<footer>
+
+    <h2>
+
+        Java Based Cloud Security System
+
+    </h2>
+
+    <p>
+
+        Data Security Model for Cloud Computing
+        Using V-GRT Methodology
+
+    </p>
+
+    <p>
+
+        © 2026 All Rights Reserved
+
+    </p>
+
+</footer>
+
+<!--==================================
+            JAVASCRIPT
+===================================-->
+
+<script src="js/manage-files.js"></script>
+
+</body>
+
+</html>

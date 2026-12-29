@@ -1,0 +1,1504 @@
+/*=====================================================
+        UPLOAD PAGE CSS - PART 1
+        V-GRT Cloud Security System
+======================================================*/
+
+/* Google Font */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+/*==========================
+        RESET
+===========================*/
+
+*{
+
+    margin:0;
+
+    padding:0;
+
+    box-sizing:border-box;
+
+    font-family:'Poppins',sans-serif;
+
+}
+
+html{
+
+    scroll-behavior:smooth;
+
+}
+
+body{
+
+    background:linear-gradient(
+        -45deg,
+        #050816,
+        #081322,
+        #0b1b42,
+        #190f35
+    );
+
+    background-size:400% 400%;
+
+    animation:bgAnimation 18s ease infinite;
+
+    color:#ffffff;
+
+    overflow-x:hidden;
+
+    position:relative;
+
+}
+
+/*==========================
+    Animated Background
+===========================*/
+
+@keyframes bgAnimation{
+
+    0%{
+
+        background-position:0% 50%;
+
+    }
+
+    50%{
+
+        background-position:100% 50%;
+
+    }
+
+    100%{
+
+        background-position:0% 50%;
+
+    }
+
+}
+
+/*==========================
+      Floating Stars
+===========================*/
+
+body::before{
+
+    content:"";
+
+    position:fixed;
+
+    top:0;
+
+    left:0;
+
+    width:100%;
+
+    height:100%;
+
+    background-image:
+    radial-gradient(circle,#ffffff 1px,transparent 1px);
+
+    background-size:60px 60px;
+
+    opacity:.08;
+
+    animation:starMove 90s linear infinite;
+
+    z-index:-2;
+
+}
+
+@keyframes starMove{
+
+    from{
+
+        transform:translateY(0);
+
+    }
+
+    to{
+
+        transform:translateY(-1800px);
+
+    }
+
+}
+
+/*==========================
+    Floating Particles
+===========================*/
+
+.particles{
+
+    position:fixed;
+
+    top:0;
+
+    left:0;
+
+    width:100%;
+
+    height:100%;
+
+    pointer-events:none;
+
+    z-index:-1;
+
+}
+
+.particles span{
+
+    position:absolute;
+
+    width:8px;
+
+    height:8px;
+
+    border-radius:50%;
+
+    background:#00e5ff;
+
+    box-shadow:
+
+        0 0 10px cyan,
+
+        0 0 25px cyan;
+
+    animation:particleFloat 18s linear infinite;
+
+}
+
+.particles span:nth-child(1){left:5%;animation-duration:10s;}
+.particles span:nth-child(2){left:18%;animation-duration:15s;}
+.particles span:nth-child(3){left:30%;animation-duration:20s;}
+.particles span:nth-child(4){left:45%;animation-duration:13s;}
+.particles span:nth-child(5){left:60%;animation-duration:18s;}
+.particles span:nth-child(6){left:75%;animation-duration:16s;}
+.particles span:nth-child(7){left:88%;animation-duration:12s;}
+.particles span:nth-child(8){left:96%;animation-duration:22s;}
+
+@keyframes particleFloat{
+
+    from{
+
+        transform:translateY(100vh);
+
+        opacity:0;
+
+    }
+
+    20%{
+
+        opacity:1;
+
+    }
+
+    80%{
+
+        opacity:1;
+
+    }
+
+    to{
+
+        transform:translateY(-120vh);
+
+        opacity:0;
+
+    }
+
+}
+
+/*==========================
+        NAVBAR
+===========================*/
+
+.navbar{
+
+    width:100%;
+
+    padding:18px 8%;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    position:sticky;
+
+    top:0;
+
+    z-index:999;
+
+    backdrop-filter:blur(18px);
+
+    background:rgba(255,255,255,.08);
+
+    border-bottom:1px solid rgba(255,255,255,.15);
+
+}
+
+.logo{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+
+}
+
+.logo i{
+
+    font-size:34px;
+
+    color:#00e5ff;
+
+    text-shadow:
+
+        0 0 12px cyan,
+
+        0 0 25px cyan;
+
+}
+
+.logo h2{
+
+    font-size:28px;
+
+    color:#ffffff;
+
+}
+
+.navbar ul{
+
+    list-style:none;
+
+    display:flex;
+
+    gap:28px;
+
+}
+
+.navbar ul li a{
+
+    color:#ffffff;
+
+    text-decoration:none;
+
+    font-size:16px;
+
+    transition:.4s;
+
+    position:relative;
+
+}
+
+.navbar ul li a:hover,
+
+.navbar ul li a.active{
+
+    color:#00e5ff;
+
+}
+
+.navbar ul li a::after{
+
+    content:"";
+
+    position:absolute;
+
+    left:0;
+
+    bottom:-6px;
+
+    width:0;
+
+    height:2px;
+
+    background:#00e5ff;
+
+    transition:.4s;
+
+}
+
+.navbar ul li a:hover::after,
+
+.navbar ul li a.active::after{
+
+    width:100%;
+
+}
+
+/*==========================
+        HERO
+===========================*/
+
+.hero{
+
+    text-align:center;
+
+    padding:70px 8% 50px;
+
+}
+
+.hero h1{
+
+    font-size:52px;
+
+    margin-bottom:20px;
+
+    background:linear-gradient(
+        90deg,
+        #00e5ff,
+        #ffffff,
+        #8b5cf6
+    );
+
+    background-size:300%;
+
+    -webkit-background-clip:text;
+
+    -webkit-text-fill-color:transparent;
+
+    animation:titleGlow 6s linear infinite;
+
+}
+
+@keyframes titleGlow{
+
+    from{
+
+        background-position:0%;
+
+    }
+
+    to{
+
+        background-position:300%;
+
+    }
+
+}
+
+.hero p{
+
+    max-width:700px;
+
+    margin:auto;
+
+    font-size:18px;
+
+    line-height:1.8;
+
+    color:#dddddd;
+
+}
+/*=====================================================
+            UPLOAD SECTION
+======================================================*/
+
+.upload-section{
+
+    padding:20px 8% 70px;
+
+}
+
+.upload-container{
+
+    max-width:950px;
+
+    margin:auto;
+
+    background:rgba(255,255,255,.08);
+
+    backdrop-filter:blur(18px);
+
+    border:1px solid rgba(255,255,255,.15);
+
+    border-radius:25px;
+
+    padding:45px;
+
+    box-shadow:
+        0 0 25px rgba(0,229,255,.18);
+
+    animation:containerFloat 6s ease-in-out infinite;
+
+}
+
+@keyframes containerFloat{
+
+    0%{
+
+        transform:translateY(0);
+
+    }
+
+    50%{
+
+        transform:translateY(-8px);
+
+    }
+
+    100%{
+
+        transform:translateY(0);
+
+    }
+
+}
+
+.upload-container h2{
+
+    text-align:center;
+
+    font-size:34px;
+
+    margin-bottom:35px;
+
+    color:#00e5ff;
+
+}
+
+.upload-container h2 i{
+
+    margin-right:10px;
+
+    text-shadow:
+        0 0 15px cyan;
+
+}
+
+/*=====================================================
+            DRAG & DROP AREA
+======================================================*/
+
+.drop-area{
+
+    border:3px dashed rgba(0,229,255,.6);
+
+    border-radius:22px;
+
+    padding:55px 30px;
+
+    text-align:center;
+
+    transition:.4s;
+
+    background:rgba(255,255,255,.04);
+
+    margin-bottom:35px;
+
+}
+
+.drop-area:hover{
+
+    border-color:#00ffff;
+
+    background:rgba(255,255,255,.08);
+
+    transform:scale(1.02);
+
+    box-shadow:
+        0 0 20px cyan,
+        0 0 40px rgba(0,229,255,.30);
+
+}
+
+.drop-area i{
+
+    font-size:75px;
+
+    color:#00e5ff;
+
+    margin-bottom:20px;
+
+    text-shadow:
+        0 0 20px cyan;
+
+}
+
+.drop-area h3{
+
+    font-size:28px;
+
+    color:#ffffff;
+
+    margin-bottom:12px;
+
+}
+
+.drop-area p{
+
+    color:#cccccc;
+
+    margin:10px 0;
+
+}
+
+#browseBtn{
+
+    margin-top:18px;
+
+    padding:14px 35px;
+
+    border:none;
+
+    border-radius:50px;
+
+    cursor:pointer;
+
+    font-size:16px;
+
+    font-weight:600;
+
+    color:#ffffff;
+
+    background:linear-gradient(
+        45deg,
+        #00d4ff,
+        #0066ff
+    );
+
+    transition:.4s;
+
+    box-shadow:
+        0 0 20px rgba(0,212,255,.35);
+
+}
+
+#browseBtn:hover{
+
+    transform:translateY(-4px);
+
+    box-shadow:
+        0 0 20px cyan,
+        0 0 40px #8b5cf6;
+
+}
+
+#selectedFile{
+
+    margin-top:18px;
+
+    color:#00e5ff;
+
+    font-weight:600;
+
+    font-size:15px;
+
+}
+
+/*=====================================================
+            FILE DETAILS
+======================================================*/
+
+.file-details{
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+
+    gap:25px;
+
+    margin-bottom:30px;
+
+}
+
+.input-group{
+
+    display:flex;
+
+    flex-direction:column;
+
+    margin-bottom:22px;
+
+}
+
+.input-group label{
+
+    margin-bottom:10px;
+
+    font-size:16px;
+
+    color:#00e5ff;
+
+    font-weight:600;
+
+}
+
+.input-group input,
+
+.input-group select{
+
+    width:100%;
+
+    padding:15px;
+
+    border-radius:12px;
+
+    border:1px solid rgba(255,255,255,.15);
+
+    outline:none;
+
+    font-size:15px;
+
+    color:#ffffff;
+
+    background:rgba(255,255,255,.08);
+
+    backdrop-filter:blur(10px);
+
+    transition:.3s;
+
+}
+
+.input-group input:focus,
+
+.input-group select:focus{
+
+    border-color:#00e5ff;
+
+    box-shadow:
+        0 0 15px rgba(0,229,255,.40);
+
+}
+
+.input-group input::placeholder{
+
+    color:#bbbbbb;
+
+}
+
+.input-group select option{
+
+    color:#000;
+
+}/*=====================================================
+            SECURITY BOX
+======================================================*/
+
+.security-box{
+
+    margin:35px 0;
+
+    padding:30px;
+
+    border-radius:20px;
+
+    background:rgba(255,255,255,.08);
+
+    backdrop-filter:blur(18px);
+
+    border:1px solid rgba(255,255,255,.15);
+
+    box-shadow:
+        0 0 20px rgba(0,229,255,.15);
+
+}
+
+.security-box h3{
+
+    color:#00e5ff;
+
+    font-size:26px;
+
+    margin-bottom:20px;
+
+}
+
+.security-box h3 i{
+
+    margin-right:10px;
+
+}
+
+.security-box ul{
+
+    list-style:none;
+
+}
+
+.security-box ul li{
+
+    padding:12px 0;
+
+    color:#dddddd;
+
+    font-size:16px;
+
+    border-bottom:1px solid rgba(255,255,255,.08);
+
+}
+
+.security-box ul li:last-child{
+
+    border-bottom:none;
+
+}
+
+/*=====================================================
+            PROGRESS SECTION
+======================================================*/
+
+.progress-section{
+
+    margin:35px 0;
+
+}
+
+.progress-section p{
+
+    margin-bottom:12px;
+
+    font-size:17px;
+
+    color:#00e5ff;
+
+    font-weight:600;
+
+}
+
+.progress{
+
+    width:100%;
+
+    height:24px;
+
+    background:rgba(255,255,255,.10);
+
+    border-radius:30px;
+
+    overflow:hidden;
+
+    border:1px solid rgba(255,255,255,.12);
+
+}
+
+.progress-bar{
+
+    width:0%;
+
+    height:100%;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    background:linear-gradient(
+        90deg,
+        #00d4ff,
+        #00ff99
+    );
+
+    color:#ffffff;
+
+    font-size:14px;
+
+    font-weight:600;
+
+    transition:width .5s ease;
+
+    box-shadow:
+        0 0 20px rgba(0,255,255,.4);
+
+}
+
+/*=====================================================
+                BUTTONS
+======================================================*/
+
+.buttons{
+
+    display:flex;
+
+    justify-content:center;
+
+    gap:25px;
+
+    margin-top:35px;
+
+    flex-wrap:wrap;
+
+}
+
+/* Upload Button */
+
+.upload-btn{
+
+    padding:16px 40px;
+
+    border:none;
+
+    border-radius:50px;
+
+    cursor:pointer;
+
+    color:#ffffff;
+
+    font-size:17px;
+
+    font-weight:600;
+
+    background:linear-gradient(
+        45deg,
+        #00d4ff,
+        #0066ff
+    );
+
+    transition:.4s;
+
+    box-shadow:
+        0 0 20px rgba(0,212,255,.35);
+
+}
+
+.upload-btn i{
+
+    margin-right:10px;
+
+}
+
+.upload-btn:hover{
+
+    transform:translateY(-5px);
+
+    box-shadow:
+        0 0 20px cyan,
+        0 0 45px #8b5cf6;
+
+}
+
+/* Cancel Button */
+
+.cancel-btn{
+
+    padding:16px 40px;
+
+    border:none;
+
+    border-radius:50px;
+
+    cursor:pointer;
+
+    color:#ffffff;
+
+    font-size:17px;
+
+    font-weight:600;
+
+    background:linear-gradient(
+        45deg,
+        #ff4b5c,
+        #ff1744
+    );
+
+    transition:.4s;
+
+    box-shadow:
+        0 0 20px rgba(255,23,68,.30);
+
+}
+
+.cancel-btn i{
+
+    margin-right:10px;
+
+}
+
+.cancel-btn:hover{
+
+    transform:translateY(-5px);
+
+    box-shadow:
+        0 0 20px #ff1744,
+        0 0 40px #ff6b81;
+
+}
+
+/*=====================================================
+            SUCCESS MESSAGE
+======================================================*/
+
+.success-message{
+
+    display:none;
+
+    margin-top:25px;
+
+    padding:18px;
+
+    text-align:center;
+
+    border-radius:15px;
+
+    background:rgba(0,200,83,.15);
+
+    border:1px solid rgba(0,200,83,.35);
+
+    color:#7CFF9E;
+
+    font-weight:600;
+
+    animation:fadeIn .6s ease;
+
+}
+
+@keyframes fadeIn{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(20px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}/*=====================================================
+                INFORMATION SECTION
+======================================================*/
+
+.info{
+
+    padding:70px 8%;
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+
+    gap:30px;
+
+}
+
+/*=====================================================
+                INFO CARD
+======================================================*/
+
+.info-card{
+
+    background:rgba(255,255,255,.08);
+
+    backdrop-filter:blur(18px);
+
+    border:1px solid rgba(255,255,255,.15);
+
+    border-radius:25px;
+
+    padding:35px;
+
+    text-align:center;
+
+    transition:.4s;
+
+    box-shadow:
+        0 0 20px rgba(0,229,255,.18);
+
+}
+
+.info-card:hover{
+
+    transform:translateY(-12px) scale(1.03);
+
+    border-color:#00e5ff;
+
+    box-shadow:
+        0 0 20px cyan,
+        0 0 45px #8b5cf6;
+
+}
+
+.info-card i{
+
+    font-size:60px;
+
+    color:#00e5ff;
+
+    margin-bottom:25px;
+
+    text-shadow:
+        0 0 12px cyan,
+        0 0 25px cyan;
+
+}
+
+.info-card h3{
+
+    font-size:24px;
+
+    margin-bottom:18px;
+
+    color:#ffffff;
+
+}
+
+.info-card p{
+
+    color:#d7d7d7;
+
+    line-height:1.8;
+
+    font-size:15px;
+
+}
+
+/*=====================================================
+                CARD ANIMATION
+======================================================*/
+
+.info-card{
+
+    animation:cardFade .8s ease;
+
+}
+
+@keyframes cardFade{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(40px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+/*=====================================================
+                    FOOTER
+======================================================*/
+
+footer{
+
+    margin-top:60px;
+
+    padding:40px 20px;
+
+    text-align:center;
+
+    background:rgba(255,255,255,.08);
+
+    backdrop-filter:blur(18px);
+
+    border-top:1px solid rgba(255,255,255,.15);
+
+}
+
+footer h2{
+
+    font-size:32px;
+
+    color:#00e5ff;
+
+    margin-bottom:15px;
+
+    text-shadow:
+        0 0 15px cyan,
+        0 0 30px cyan;
+
+}
+
+footer p{
+
+    color:#d8d8d8;
+
+    margin:8px 0;
+
+    line-height:1.8;
+
+}
+
+/*=====================================================
+            MAGIC GLOW EFFECTS
+======================================================*/
+
+.upload-container:hover{
+
+    box-shadow:
+        0 0 30px rgba(0,229,255,.35),
+        0 0 60px rgba(139,92,246,.25);
+
+}
+
+.drop-area:hover i{
+
+    transform:scale(1.15);
+
+    transition:.4s;
+
+}
+
+.info-card:hover i{
+
+    transform:rotate(10deg) scale(1.15);
+
+    transition:.4s;
+
+}
+
+.upload-btn:active,
+
+.cancel-btn:active{
+
+    transform:scale(.95);
+
+}
+
+/*=====================================================
+            SECTION SPACING
+======================================================*/
+
+.hero,
+.upload-section,
+.info,
+footer{
+
+    position:relative;
+
+    z-index:2;
+
+}
+/*=====================================================
+            RESPONSIVE DESIGN
+======================================================*/
+
+@media (max-width:1100px){
+
+    .upload-container{
+
+        padding:35px;
+
+    }
+
+    .navbar{
+
+        padding:18px 5%;
+
+    }
+
+}
+
+@media (max-width:900px){
+
+    .navbar{
+
+        flex-direction:column;
+
+        gap:20px;
+
+    }
+
+    .navbar ul{
+
+        flex-wrap:wrap;
+
+        justify-content:center;
+
+        gap:18px;
+
+    }
+
+    .hero h1{
+
+        font-size:42px;
+
+    }
+
+    .hero p{
+
+        font-size:16px;
+
+    }
+
+}
+
+@media (max-width:768px){
+
+    .upload-section{
+
+        padding:20px;
+
+    }
+
+    .upload-container{
+
+        padding:25px;
+
+    }
+
+    .drop-area{
+
+        padding:40px 20px;
+
+    }
+
+    .drop-area i{
+
+        font-size:60px;
+
+    }
+
+    .drop-area h3{
+
+        font-size:22px;
+
+    }
+
+    .file-details{
+
+        grid-template-columns:1fr;
+
+    }
+
+    .buttons{
+
+        flex-direction:column;
+
+        align-items:center;
+
+    }
+
+    .upload-btn,
+
+    .cancel-btn{
+
+        width:100%;
+
+        max-width:320px;
+
+    }
+
+    .info{
+
+        grid-template-columns:1fr;
+
+        padding:60px 20px;
+
+    }
+
+    footer h2{
+
+        font-size:26px;
+
+    }
+
+}
+
+@media (max-width:480px){
+
+    .hero{
+
+        padding:50px 20px 30px;
+
+    }
+
+    .hero h1{
+
+        font-size:34px;
+
+    }
+
+    .hero p{
+
+        font-size:15px;
+
+    }
+
+    .upload-container h2{
+
+        font-size:28px;
+
+    }
+
+    .security-box h3{
+
+        font-size:22px;
+
+    }
+
+}
+
+/*=====================================================
+            CUSTOM SCROLLBAR
+======================================================*/
+
+::-webkit-scrollbar{
+
+    width:10px;
+
+}
+
+::-webkit-scrollbar-track{
+
+    background:#07101d;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+    background:linear-gradient(
+
+        #00d4ff,
+
+        #00ffff
+
+    );
+
+    border-radius:30px;
+
+}
+
+::-webkit-scrollbar-thumb:hover{
+
+    background:#8b5cf6;
+
+}
+
+/*=====================================================
+            GLOBAL ANIMATIONS
+======================================================*/
+
+@keyframes pulseGlow{
+
+    0%{
+
+        box-shadow:0 0 10px cyan;
+
+    }
+
+    50%{
+
+        box-shadow:
+
+            0 0 25px cyan,
+
+            0 0 45px #8b5cf6;
+
+    }
+
+    100%{
+
+        box-shadow:0 0 10px cyan;
+
+    }
+
+}
+
+.upload-btn{
+
+    animation:pulseGlow 3s infinite;
+
+}
+
+/*=====================================================
+        INPUT HOVER EFFECT
+======================================================*/
+
+.input-group input:hover,
+
+.input-group select:hover{
+
+    border-color:#00e5ff;
+
+}
+
+/*=====================================================
+        DRAG ACTIVE EFFECT
+======================================================*/
+
+.drop-area.dragover{
+
+    border-color:#00ffff;
+
+    background:rgba(0,229,255,.15);
+
+    transform:scale(1.03);
+
+    box-shadow:
+
+        0 0 30px cyan,
+
+        0 0 60px #8b5cf6;
+
+}
+
+/*=====================================================
+        FILE NAME STYLE
+======================================================*/
+
+#selectedFile{
+
+    word-break:break-word;
+
+    color:#00ffff;
+
+    font-weight:600;
+
+    margin-top:15px;
+
+}
+
+/*=====================================================
+        INPUT PLACEHOLDER
+======================================================*/
+
+::placeholder{
+
+    color:#bdbdbd;
+
+}
+
+/*=====================================================
+        FOCUS GLOW
+======================================================*/
+
+button:focus,
+
+input:focus,
+
+select:focus{
+
+    outline:none;
+
+}
+
+/*=====================================================
+        SMOOTH TRANSITIONS
+======================================================*/
+
+*{
+
+    transition:
+
+        background .3s,
+
+        color .3s,
+
+        transform .3s,
+
+        box-shadow .3s;
+
+}
+
+/*=====================================================
+        END OF upload.css
+======================================================*/

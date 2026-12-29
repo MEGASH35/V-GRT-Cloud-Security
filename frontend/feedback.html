@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Feedback | V-GRT Cloud Security</title>
+
+    <link rel="stylesheet"
+          href="css/feedback.css">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+
+<body>
+
+<!--==================================
+        Animated Background
+===================================-->
+
+<div class="particles">
+
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+
+</div>
+
+<!--==================================
+            NAVIGATION
+===================================-->
+
+<nav class="navbar">
+
+    <div class="logo">
+
+        <i class="fa-solid fa-cloud"></i>
+
+        <h2>V-GRT Cloud</h2>
+
+    </div>
+
+    <ul>
+
+        <li><a href="client-dashboard.html">Dashboard</a></li>
+
+        <li><a href="upload.html">Upload</a></li>
+
+        <li><a href="download.html">Download</a></li>
+
+        <li><a href="security-status.html">Security</a></li>
+
+        <li><a class="active" href="#">Feedback</a></li>
+
+        <li><a href="login.html">Logout</a></li>
+
+    </ul>
+
+</nav>
+
+<!--==================================
+            HERO SECTION
+===================================-->
+
+<section class="hero">
+
+    <h1>
+
+        Share Your Experience
+
+    </h1>
+
+    <p>
+
+        Your valuable feedback helps us improve
+        the V-GRT Cloud Security System and provide
+        a safer cloud storage experience.
+
+    </p>
+
+</section>
+
+<!--==================================
+        FEEDBACK FORM
+===================================-->
+
+<section class="feedback-section">
+
+    <div class="feedback-card">
+
+        <h2>
+
+            <i class="fa-solid fa-comments"></i>
+
+            Submit Your Feedback
+
+        </h2>
+
+        <form id="feedbackForm">
+
+            <div class="input-box">
+
+                <label>
+
+                    Full Name
+
+                </label>
+
+                <input type="text"
+                       id="name"
+                       placeholder="Enter your name"
+                       required>
+
+            </div>
+
+            <div class="input-box">
+
+                <label>
+
+                    Email Address
+
+                </label>
+
+                <input type="email"
+                       id="email"
+                       placeholder="Enter your email"
+                       required>
+
+            </div>
+                        <!--==================================
+                    STAR RATING
+            ===================================-->
+
+            <div class="input-box">
+
+                <label>
+
+                    Rate Your Experience
+
+                </label>
+
+                <div class="rating">
+
+                    <i class="fa-solid fa-star star"
+                       data-value="1"></i>
+
+                    <i class="fa-solid fa-star star"
+                       data-value="2"></i>
+
+                    <i class="fa-solid fa-star star"
+                       data-value="3"></i>
+
+                    <i class="fa-solid fa-star star"
+                       data-value="4"></i>
+
+                    <i class="fa-solid fa-star star"
+                       data-value="5"></i>
+
+                </div>
+
+                <input type="hidden"
+                       id="rating"
+                       value="0">
+
+            </div>
+
+            <!--==================================
+                    EMOJI REACTION
+            ===================================-->
+
+            <div class="input-box">
+
+                <label>
+
+                    Overall Experience
+
+                </label>
+
+                <div class="emoji-box">
+
+                    <span class="emoji"
+                          data-value="Excellent">
+
+                        😍
+
+                    </span>
+
+                    <span class="emoji"
+                          data-value="Happy">
+
+                        😊
+
+                    </span>
+
+                    <span class="emoji"
+                          data-value="Good">
+
+                        🙂 
+
+                    </span>
+
+                    <span class="emoji"
+                          data-value="Average">
+
+                        😐
+
+                    </span>
+
+                    <span class="emoji"
+                          data-value="Poor">
+
+                        😞
+
+                    </span>
+
+                </div>
+
+                <input type="hidden"
+                       id="emotion">
+
+            </div>
+
+            <!--==================================
+                    EXPERIENCE TYPE
+            ===================================-->
+
+            <div class="input-box">
+
+                <label>
+
+                    Which feature did you use?
+
+                </label>
+
+                <select id="experience">
+
+                    <option value="">
+
+                        Select Feature
+
+                    </option>
+
+                    <option>
+
+                        Client Dashboard
+
+                    </option>
+
+                    <option>
+
+                        Secure Upload
+
+                    </option>
+
+                    <option>
+
+                        Secure Download
+
+                    </option>
+
+                    <option>
+
+                        Security Monitoring
+
+                    </option>
+
+                    <option>
+
+                        Complete Cloud System
+
+                    </option>
+
+                </select>
+
+            </div>
+
+            <!--==================================
+                    FEEDBACK MESSAGE
+            ===================================-->
+
+            <div class="input-box">
+
+                <label>
+
+                    Your Feedback
+
+                </label>
+
+                <textarea id="message"
+                          rows="7"
+                          placeholder="Share your suggestions or feedback..."
+                          required></textarea>
+
+            </div>            <!--==================================
+                    RECOMMENDATION
+            ==================================-->
+
+            <div class="input-box">
+
+                <label>
+
+                    Would you recommend the V-GRT Cloud Security System?
+
+                </label>
+
+                <div class="recommend">
+
+                    <label>
+
+                        <input type="radio"
+                               name="recommend"
+                               value="Yes"
+                               checked>
+
+                        Yes
+
+                    </label>
+
+                    <label>
+
+                        <input type="radio"
+                               name="recommend"
+                               value="No">
+
+                        No
+
+                    </label>
+
+                </div>
+
+            </div>
+
+            <!--==================================
+                    TERMS
+            ==================================-->
+
+            <div class="checkbox">
+
+                <label>
+
+                    <input type="checkbox"
+                           id="agree"
+                           required>
+
+                    I confirm that the above feedback is genuine and
+                    I agree to the Privacy Policy of the
+                    V-GRT Cloud Security System.
+
+                </label>
+
+            </div>
+
+            <!--==================================
+                    SUBMIT BUTTON
+            ==================================-->
+
+            <div class="button-box">
+
+                <button type="submit"
+                        class="submit-btn">
+
+                    <i class="fa-solid fa-paper-plane"></i>
+
+                    Submit Feedback
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</section>
+
+<!--==================================
+        SUCCESS MESSAGE
+===================================-->
+
+<section id="successBox"
+         class="success-box">
+
+    <i class="fa-solid fa-circle-check"></i>
+
+    <h2>
+
+        Thank You!
+
+    </h2>
+
+    <p>
+
+        Your feedback has been submitted successfully.
+
+    </p>
+
+    <p>
+
+        We appreciate your valuable suggestions for improving
+        the V-GRT Cloud Security System.
+
+    </p>
+
+    <button id="closeSuccess"
+            class="close-btn">
+
+        Close
+
+    </button>
+
+</section><!--==================================
+        FEEDBACK STATISTICS
+===================================-->
+
+<section class="feedback-stats">
+
+    <h2>
+
+        <i class="fa-solid fa-chart-simple"></i>
+
+        User Satisfaction
+
+    </h2>
+
+    <div class="stats-grid">
+
+        <div class="stat-card">
+
+            <i class="fa-solid fa-users"></i>
+
+            <h3>2,500+</h3>
+
+            <p>Happy Clients</p>
+
+        </div>
+
+        <div class="stat-card">
+
+            <i class="fa-solid fa-star"></i>
+
+            <h3>4.9 / 5</h3>
+
+            <p>Average Rating</p>
+
+        </div>
+
+        <div class="stat-card">
+
+            <i class="fa-solid fa-thumbs-up"></i>
+
+            <h3>98%</h3>
+
+            <p>Positive Feedback</p>
+
+        </div>
+
+        <div class="stat-card">
+
+            <i class="fa-solid fa-shield-halved"></i>
+
+            <h3>100%</h3>
+
+            <p>Secure Service</p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!--==================================
+        CONTACT INFORMATION
+===================================-->
+
+<section class="contact-section">
+
+    <div class="contact-card">
+
+        <i class="fa-solid fa-headset"></i>
+
+        <h2>
+
+            Contact Our Team
+
+        </h2>
+
+        <p>
+
+            Need help or have suggestions?
+            Our Cloud Security Team is always
+            ready to assist you.
+
+        </p>
+
+        <div class="contact-info">
+
+            <p>
+
+                <i class="fa-solid fa-envelope"></i>
+
+                support@vgrtcloud.com
+
+            </p>
+
+            <p>
+
+                <i class="fa-solid fa-phone"></i>
+
+                +91 98765 43210
+
+            </p>
+
+            <p>
+
+                <i class="fa-solid fa-location-dot"></i>
+
+                Chennai, Tamil Nadu, India
+
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!--==================================
+            FOOTER
+===================================-->
+
+<footer>
+
+    <h2>
+
+        Java Based Cloud Security System
+
+    </h2>
+
+    <p>
+
+        Data Security Model for Cloud Computing
+        Using V-GRT Methodology
+
+    </p>
+
+    <p>
+
+        © 2026 All Rights Reserved
+
+    </p>
+
+</footer>
+
+<!--==================================
+            JAVASCRIPT
+===================================-->
+
+<script src="js/feedback.js"></script>
+
+</body>
+</html>

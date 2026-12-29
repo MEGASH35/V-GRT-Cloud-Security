@@ -1,0 +1,19 @@
+# Maven
+target/
+
+# Java
+*.class
+
+# IDE
+.vscode/
+.idea/
+
+# Logs
+*.log
+
+# Uploaded files
+backend/uploads/
+
+# Environment secrets
+.env
+.env.*

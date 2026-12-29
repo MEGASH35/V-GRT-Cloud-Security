@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Author Login | V-GRT Cloud Security</title>
+
+    <link rel="stylesheet"
+          href="css/author.css">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+
+<body>
+
+<!--==================================
+        Animated Background
+===================================-->
+
+<div class="particles">
+
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+
+</div>
+
+<!--==================================
+            NAVBAR
+===================================-->
+
+<nav class="navbar">
+
+    <div class="logo">
+
+        <i class="fa-solid fa-cloud"></i>
+
+        <h2>V-GRT Cloud</h2>
+
+    </div>
+
+    <ul>
+
+        <li><a href="index.html">Home</a></li>
+
+        <li><a href="about.html">About</a></li>
+
+        <li><a href="login.html">Client Login</a></li>
+
+        <li><a class="active" href="#">Author Login</a></li>
+
+    </ul>
+
+</nav>
+
+<!--==================================
+            LOGIN SECTION
+===================================-->
+
+<section class="author-login-section">
+
+    <div class="login-card">
+
+        <div class="login-icon">
+
+            <i class="fa-solid fa-user-shield"></i>
+
+        </div>
+
+        <h1>
+
+            Author Login
+
+        </h1>
+
+        <p>
+
+            Access the Author Control Panel to manage
+            cloud files, encryption keys, and security
+            requests.
+
+        </p>
+
+        <form id="authorLoginForm" action="http://localhost:8080/backend-1.0.0/LoginServlet" method="post">
+
+            <div class="input-box">
+
+                <label>
+
+                    <i class="fa-solid fa-id-card"></i>
+
+                    Author ID
+
+                </label>
+
+                <input type="text"
+                       id="authorId"
+                       name="authorId"
+                       placeholder="Enter Author ID"
+                       required>
+
+            </div>
+
+            <div class="input-box">
+
+                <label>
+
+                    <i class="fa-solid fa-envelope"></i>
+
+                    Email Address
+
+                </label>
+
+                <input type="email"
+                       id="authorEmail" name="username"
+                       placeholder="Enter Email Address"
+                       required>
+
+            </div>
+                        <div class="input-box">
+
+                <label>
+
+                    <i class="fa-solid fa-lock"></i>
+
+                    Password
+
+                </label>
+
+                <div class="password-box">
+
+                    <input type="password"
+                           id="authorPassword" name="password"
+                           placeholder="Enter Password"
+                           required>
+
+                    <i class="fa-solid fa-eye"
+                       id="togglePassword"></i>
+
+                </div>
+
+            </div>
+
+            <div class="login-options">
+
+                <label>
+
+                    <input type="checkbox"
+                           id="rememberMe">
+
+                    Remember Me
+
+                </label>
+
+                <a href="#">
+
+                    Forgot Password?
+
+                </a>
+
+            </div>
+
+            <button type="submit"
+                    class="login-btn">
+
+                <i class="fa-solid fa-right-to-bracket"></i>
+
+                Login
+
+            </button>
+
+        </form>
+
+        <div class="extra-links">
+
+            <a href="index.html">
+
+                <i class="fa-solid fa-house"></i>
+
+                Back to Home
+
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!--==================================
+        LOGIN INFORMATION
+===================================-->
+
+<section class="info-section">
+
+    <div class="info-card">
+
+        <div class="info-box">
+
+            <i class="fa-solid fa-file-shield"></i>
+
+            <h3>
+
+                File Security
+
+            </h3>
+
+            <p>
+
+                Manage encrypted cloud files
+                using the V-GRT Security Model.
+
+            </p>
+
+        </div>
+
+        <div class="info-box">
+
+            <i class="fa-solid fa-key"></i>
+
+            <h3>
+
+                Key Management
+
+            </h3>
+
+            <p>
+
+                Generate and manage secure
+                encryption keys for clients.
+
+            </p>
+
+        </div>
+
+        <div class="info-box">
+
+            <i class="fa-solid fa-user-lock"></i>
+
+            <h3>
+
+                Access Control
+
+            </h3>
+
+            <p>
+
+                Monitor and approve secure
+                cloud access requests.
+
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!--==================================
+            FOOTER
+===================================-->
+
+<footer>
+
+    <h2>
+
+        Java Based Cloud Security System
+
+    </h2>
+
+    <p>
+
+        Data Security Model for Cloud Computing
+        Using V-GRT Methodology
+
+    </p>
+
+    <p>
+
+        © 2026 All Rights Reserved
+
+    </p>
+
+</footer>
+
+<!--==================================
+            JAVASCRIPT
+===================================-->
+
+<script src="js/author.js"></script>
+
+</body>
+</html>

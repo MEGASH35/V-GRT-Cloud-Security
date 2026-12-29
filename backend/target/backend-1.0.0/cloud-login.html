@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Cloud Service Provider Login</title>
+
+<link rel="stylesheet" href="css/cloud-provider.css">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="background-animation">
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+</div>
+
+<div class="login-container">
+
+    <div class="logo-section">
+
+        <i class="fas fa-cloud cloud-icon"></i>
+
+        <h1>V-GRT</h1>
+
+        <h2>Cloud Service Provider</h2>
+
+        <p>
+            Secure Cloud Storage Management System
+        </p>
+
+    </div>
+
+    <form action="CloudLoginServlet"
+          method="post"
+          class="login-form">
+
+        <div class="input-group">
+
+            <i class="fas fa-user"></i>
+
+            <input type="text"
+                   name="username"
+                   placeholder="Username"
+                   required>
+
+        </div>
+
+        <div class="input-group">
+
+            <i class="fas fa-lock"></i>
+
+            <input type="password"
+                   name="password"
+                   placeholder="Password"
+                   required>
+
+        </div>
+
+        <button type="submit"
+                class="login-btn">
+
+            <i class="fas fa-sign-in-alt"></i>
+            Login
+
+        </button>
+
+    </form>
+
+    <div class="footer-links">
+
+        <a href="index.html">
+
+            <i class="fas fa-arrow-left"></i>
+            Back to Home
+
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

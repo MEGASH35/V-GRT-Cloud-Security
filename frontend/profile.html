@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Client Profile | V-GRT Cloud Security</title>
+
+    <link rel="stylesheet"
+          href="css/profile.css">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+
+<body>
+
+<!--==================================
+        Animated Background
+===================================-->
+
+<div class="particles">
+
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+
+</div>
+
+<!--==================================
+            NAVIGATION BAR
+===================================-->
+
+<nav class="navbar">
+
+    <div class="logo">
+
+        <i class="fa-solid fa-cloud"></i>
+
+        <h2>V-GRT Cloud</h2>
+
+    </div>
+
+    <ul>
+
+        <li><a href="client-dashboard.html">Dashboard</a></li>
+
+        <li><a href="upload.html">Upload</a></li>
+
+        <li><a href="download.html">Download</a></li>
+
+        <li><a href="security-status.html">Security</a></li>
+
+        <li><a href="feedback.html">Feedback</a></li>
+
+        <li><a class="active" href="#">Profile</a></li>
+
+        <li><a href="login.html">Logout</a></li>
+
+    </ul>
+
+</nav>
+
+<!--==================================
+            PAGE HEADER
+===================================-->
+
+<section class="hero">
+
+    <h1>
+
+        My Profile
+
+    </h1>
+
+    <p>
+
+        View and manage your V-GRT Cloud Security account information.
+
+    </p>
+
+</section>
+
+<!--==================================
+            PROFILE CARD
+===================================-->
+
+<section class="profile-section">
+
+    <div class="profile-card">
+
+        <div class="profile-image">
+
+            <img src="images/client.png"
+                 alt="Client Profile">
+
+            <button id="changePhoto"
+                    class="camera-btn">
+
+                <i class="fa-solid fa-camera"></i>
+
+            </button>
+
+        </div>
+
+        <h2 id="clientName">
+
+            Client Name
+
+        </h2>
+
+        <p class="client-id">
+
+            Client ID :
+            <span id="clientId">
+
+                CL1001
+
+            </span>
+
+        </p>
+
+        <div class="status">
+
+            <i class="fa-solid fa-circle-check"></i>
+
+            Verified Client
+
+        </div>
+
+    </div>
+
+</section>
+
+<!--==================================
+        PROFILE INFORMATION
+===================================-->
+
+<section class="details-section">
+
+    <div class="details-card">
+
+        <h2>
+
+            <i class="fa-solid fa-user"></i>
+
+            Personal Information
+
+        </h2>
+
+        <div class="details-grid">
+
+            <div class="detail">
+
+                <label>Full Name</label>
+
+                <input type="text"
+                       id="fullName"
+                       value="Client Name"
+                       readonly>
+
+            </div>
+
+            <div class="detail">
+
+                <label>Email Address</label>
+
+                <input type="email"
+                       id="email"
+                       value="client@example.com"
+                       readonly>
+
+            </div>
+                        <div class="detail">
+
+                <label>Mobile Number</label>
+
+                <input type="text"
+                       id="mobile"
+                       value="+91 98765 43210"
+                       readonly>
+
+            </div>
+
+            <div class="detail">
+
+                <label>Country</label>
+
+                <input type="text"
+                       id="country"
+                       value="India"
+                       readonly>
+
+            </div>
+
+            <div class="detail">
+
+                <label>City</label>
+
+                <input type="text"
+                       id="city"
+                       value="Chennai"
+                       readonly>
+
+            </div>
+
+            <div class="detail">
+
+                <label>Address</label>
+
+                <input type="text"
+                       id="address"
+                       value="Chennai, Tamil Nadu"
+                       readonly>
+
+            </div>
+
+            <div class="detail">
+
+                <label>Account Created</label>
+
+                <input type="text"
+                       id="createdDate"
+                       value="01 January 2026"
+                       readonly>
+
+            </div>
+
+            <div class="detail">
+
+                <label>Last Login</label>
+
+                <input type="text"
+                       id="lastLogin"
+                       value="Today"
+                       readonly>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!--==================================
+        CLOUD ACCOUNT DETAILS
+===================================-->
+
+<section class="cloud-section">
+
+    <div class="cloud-card">
+
+        <h2>
+
+            <i class="fa-solid fa-cloud"></i>
+
+            Cloud Account Details
+
+        </h2>
+
+        <div class="cloud-grid">
+
+            <div class="cloud-box">
+
+                <i class="fa-solid fa-database"></i>
+
+                <h3 id="storageUsed">
+
+                    3.5 GB
+
+                </h3>
+
+                <p>
+
+                    Storage Used
+
+                </p>
+
+            </div>
+
+            <div class="cloud-box">
+
+                <i class="fa-solid fa-hard-drive"></i>
+
+                <h3>
+
+                    10 GB
+
+                </h3>
+
+                <p>
+
+                    Total Storage
+
+                </p>
+
+            </div>
+
+            <div class="cloud-box">
+
+                <i class="fa-solid fa-upload"></i>
+
+                <h3 id="uploadCount">
+
+                    25
+
+                </h3>
+
+                <p>
+
+                    Uploaded Files
+
+                </p>
+
+            </div>
+
+            <div class="cloud-box">
+
+                <i class="fa-solid fa-download"></i>
+
+                <h3 id="downloadCount">
+
+                    48
+
+                </h3>
+
+                <p>
+
+                    Downloaded Files
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section><!--==================================
+        SECURITY INFORMATION
+===================================-->
+
+<section class="security-section">
+
+    <div class="security-card">
+
+        <h2>
+
+            <i class="fa-solid fa-shield-halved"></i>
+
+            Security Information
+
+        </h2>
+
+        <div class="security-grid">
+
+            <div class="security-box">
+
+                <i class="fa-solid fa-lock"></i>
+
+                <h3>
+
+                    AES-256
+
+                </h3>
+
+                <p>
+
+                    Encryption Enabled
+
+                </p>
+
+            </div>
+
+            <div class="security-box">
+
+                <i class="fa-solid fa-key"></i>
+
+                <h3>
+
+                    RSA-2048
+
+                </h3>
+
+                <p>
+
+                    Key Exchange Security
+
+                </p>
+
+            </div>
+
+            <div class="security-box">
+
+                <i class="fa-solid fa-user-shield"></i>
+
+                <h3>
+
+                    Verified
+
+                </h3>
+
+                <p>
+
+                    User Authentication
+
+                </p>
+
+            </div>
+
+            <div class="security-box">
+
+                <i class="fa-solid fa-circle-check"></i>
+
+                <h3>
+
+                    Secure
+
+                </h3>
+
+                <p>
+
+                    Account Status
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!--==================================
+        ACCOUNT STATISTICS
+===================================-->
+
+<section class="stats-section">
+
+    <div class="stats-card">
+
+        <h2>
+
+            <i class="fa-solid fa-chart-line"></i>
+
+            Account Statistics
+
+        </h2>
+
+        <div class="stats-grid">
+
+            <div class="stat-box">
+
+                <h3 id="filesCount">
+
+                    25
+
+                </h3>
+
+                <p>
+
+                    Total Files
+
+                </p>
+
+            </div>
+
+            <div class="stat-box">
+
+                <h3 id="downloadsCount">
+
+                    48
+
+                </h3>
+
+                <p>
+
+                    Downloads
+
+                </p>
+
+            </div>
+
+            <div class="stat-box">
+
+                <h3>
+
+                    98%
+
+                </h3>
+
+                <p>
+
+                    Security Score
+
+                </p>
+
+            </div>
+
+            <div class="stat-box">
+
+                <h3>
+
+                    100%
+
+                </h3>
+
+                <p>
+
+                    Data Integrity
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!--==================================
+        ACTION BUTTONS
+===================================-->
+
+<section class="action-section">
+
+    <div class="action-buttons">
+
+        <button id="editProfile"
+                class="action-btn">
+
+            <i class="fa-solid fa-user-pen"></i>
+
+            Edit Profile
+
+        </button>
+
+        <button id="changePassword"
+                class="action-btn">
+
+            <i class="fa-solid fa-key"></i>
+
+            Change Password
+
+        </button>
+
+        <button id="downloadProfile"
+                class="action-btn">
+
+            <i class="fa-solid fa-download"></i>
+
+            Download Profile
+
+        </button>
+
+        <button id="logoutBtn"
+                class="action-btn logout">
+
+            <i class="fa-solid fa-right-from-bracket"></i>
+
+            Logout
+
+        </button>
+
+    </div>
+
+</section><!--==================================
+        SUPPORT SECTION
+===================================-->
+
+<section class="support-section">
+
+    <div class="support-card">
+
+        <i class="fa-solid fa-headset"></i>
+
+        <h2>
+
+            Need Assistance?
+
+        </h2>
+
+        <p>
+
+            Contact the V-GRT Cloud Security Support Team
+            for account, security, and cloud storage assistance.
+
+        </p>
+
+        <div class="support-info">
+
+            <p>
+
+                <i class="fa-solid fa-envelope"></i>
+
+                support@vgrtcloud.com
+
+            </p>
+
+            <p>
+
+                <i class="fa-solid fa-phone"></i>
+
+                +91 98765 43210
+
+            </p>
+
+            <p>
+
+                <i class="fa-solid fa-location-dot"></i>
+
+                Chennai, Tamil Nadu, India
+
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!--==================================
+            FOOTER
+===================================-->
+
+<footer>
+
+    <h2>
+
+        Java Based Cloud Security System
+
+    </h2>
+
+    <p>
+
+        Data Security Model for Cloud Computing
+        Using V-GRT Methodology
+
+    </p>
+
+    <p>
+
+        © 2026 All Rights Reserved
+
+    </p>
+
+</footer>
+
+<!--==================================
+            JAVASCRIPT
+===================================-->
+
+<script src="js/profile.js"></script>
+
+</body>
+</html>

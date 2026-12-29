@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Upload File | V-GRT Cloud Security</title>
+
+    <link rel="stylesheet" href="css/upload.css">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+
+<body>
+
+<!-- Floating Background -->
+
+<div class="particles">
+
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+
+</div>
+
+<!-- Navigation -->
+
+<nav class="navbar">
+
+    <div class="logo">
+
+        <i class="fa-solid fa-cloud"></i>
+
+        <h2>V-GRT Cloud</h2>
+
+    </div>
+
+    <ul>
+
+        <li><a href="client-dashboard.html">Dashboard</a></li>
+
+        <li><a class="active" href="#">Upload</a></li>
+
+        <li><a href="download.html">Download</a></li>
+
+        <li><a href="security-status.html">Security</a></li>
+
+        <li><a href="feedback.html">Feedback</a></li>
+
+        <li><a href="login.html">Logout</a></li>
+
+    </ul>
+
+</nav>
+
+<!-- Hero -->
+
+<section class="hero">
+
+    <h1>Secure Cloud Upload</h1>
+
+    <p>
+
+        Upload your important files safely using
+        the V-GRT Cloud Security Model.
+
+    </p>
+
+</section>
+
+<!-- Upload Section -->
+
+<section class="upload-section">
+
+<div class="upload-container">
+
+<h2>
+
+<i class="fa-solid fa-cloud-arrow-up"></i>
+
+Upload File
+
+</h2>
+
+<form id="uploadForm"
+      action="http://localhost:8080/backend-1.0.0/UploadServlet"
+      method="post"
+      enctype="multipart/form-data">
+
+<!-- Drag Area -->
+
+<div class="drop-area" id="dropArea">
+
+<i class="fa-solid fa-file-arrow-up"></i>
+
+<h3>Drag & Drop Files Here</h3>
+
+<p>or</p>
+
+<input type="file"
+       id="fileInput"
+       name="file"
+       hidden>
+
+<button type="button"
+        id="browseBtn">
+
+Browse File
+
+</button>
+
+<p id="selectedFile">
+
+No file selected
+
+</p>
+
+</div>
+
+<!-- File Details -->
+
+<div class="file-details">
+
+<div class="input-group">
+
+<label>
+
+File Name
+
+</label>
+
+<input type="text"
+       id="fileName"
+       readonly>
+
+</div>
+
+<div class="input-group">
+
+<label>
+
+File Size
+
+</label>
+
+<input type="text"
+       id="fileSize"
+       readonly>
+
+</div>
+
+</div>
+
+<!-- Encryption -->
+
+<div class="input-group">
+
+<label>
+
+Encryption Method
+
+</label>
+
+<select id="encryption">
+
+<option>AES-256</option>
+
+<option>RSA-2048</option>
+
+<option>Hybrid AES + RSA</option>
+
+</select>
+
+</div>
+
+<!-- Category -->
+
+<div class="input-group">
+
+<label>
+
+File Category
+
+</label>
+
+<select>
+
+<option>Document</option>
+
+<option>Image</option>
+
+<option>Video</option>
+
+<option>Audio</option>
+
+<option>Source Code</option>
+
+<option>Others</option>
+
+</select>
+
+</div>
+
+<!-- Security -->
+
+<div class="security-box">
+
+<h3>
+
+<i class="fa-solid fa-shield-halved"></i>
+
+Security Features
+
+</h3>
+
+<ul>
+
+<li>✔ AES-256 Encryption</li>
+
+<li>✔ RSA Key Exchange</li>
+
+<li>✔ Integrity Verification</li>
+
+<li>✔ Secure Cloud Storage</li>
+
+<li>✔ Access Control</li>
+
+</ul>
+
+</div>
+
+<!-- Progress -->
+
+<div class="progress-section">
+
+<p>
+
+Upload Progress
+
+</p>
+
+<div class="progress">
+
+<div class="progress-bar"
+     id="progressBar">
+
+0%
+
+</div>
+
+</div>
+
+</div>
+
+<!-- Upload Button -->
+
+<div class="buttons">
+
+<button type="submit"
+        class="upload-btn">
+
+<i class="fa-solid fa-upload"></i>
+
+Upload Securely
+
+</button>
+
+<button type="reset"
+        class="cancel-btn">
+
+<i class="fa-solid fa-trash"></i>
+
+Clear
+
+</button>
+
+</div>
+
+</form>
+
+</div>
+
+</section>
+
+<!-- Information -->
+
+<section class="info">
+
+<div class="info-card">
+
+<i class="fa-solid fa-lock"></i>
+
+<h3>
+
+Encrypted Storage
+
+</h3>
+
+<p>
+
+Every uploaded file is encrypted before
+being stored on the cloud server.
+
+</p>
+
+</div>
+
+<div class="info-card">
+
+<i class="fa-solid fa-user-shield"></i>
+
+<h3>
+
+Authentication
+
+</h3>
+
+<p>
+
+Only authenticated users can upload,
+download or manage cloud files.
+
+</p>
+
+</div>
+
+<div class="info-card">
+
+<i class="fa-solid fa-cloud"></i>
+
+<h3>
+
+Cloud Backup
+
+</h3>
+
+<p>
+
+Automatic backup and recovery keeps
+your data available at all times.
+
+</p>
+
+</div>
+
+</section>
+
+<!-- Footer -->
+
+<footer>
+
+<h2>
+
+Java Based Cloud Security System
+
+</h2>
+
+<p>
+
+Data Security Model for Cloud Computing
+Using V-GRT Methodology
+
+</p>
+
+<p>
+
+© 2026 All Rights Reserved
+
+</p>
+
+</footer>
+
+<script src="js/upload.js"></script>
+
+</body>
+
+</html>
