@@ -1,231 +1,152 @@
+
 /*=====================================
         REGISTER.JS
    V-GRT Cloud Security System
 ======================================*/
 
-const form = document.getElementById("registerForm");
+document.addEventListener("DOMContentLoaded", () => {
 
-form.addEventListener("submit", function (e) {
+    const form = document.getElementById("registerForm");
 
-    
+    if (!form) return;
 
-    // ===============================
-    // Get Values
-    // ===============================
+    form.addEventListener("submit", function (e) {
 
-    const fullname = document.getElementById("fullname").value.trim();
-    const username = document.getElementById("username").value.trim();
-    const email = document.getElementById("email").value.trim();
-    const mobile = document.getElementById("mobile").value.trim();
-    const password = document.getElementById("password").value;
-    const confirmPassword = document.getElementById("confirmPassword").value;
-    const gender = document.getElementById("gender").value;
-    const dob = document.getElementById("dob").value;
-    const address = document.getElementById("address").value.trim();
-    const question = document.getElementById("question").value;
-    const answer = document.getElementById("answer").value.trim();
+        // Stop submission until validation succeeds
+        e.preventDefault();
 
-    // ===============================
-    // Full Name
-    // ===============================
+        const fullname = document.getElementById("fullname").value.trim();
+        const username = document.getElementById("username").value.trim();
+        const email = document.getElementById("email").value.trim();
+        const mobile = document.getElementById("mobile").value.trim();
+        const password = document.getElementById("password").value;
+        const confirmPassword = document.getElementById("confirmPassword").value;
+        const gender = document.getElementById("gender").value;
+        const dob = document.getElementById("dob").value;
+        const address = document.getElementById("address").value.trim();
+        const question = document.getElementById("question").value;
+        const answer = document.getElementById("answer").value.trim();
 
-    const nameRegex = /^[A-Za-z ]{3,50}$/;
+        if (!/^[A-Za-z ]{3,50}$/.test(fullname)) {
+            alert("Enter a valid Full Name.");
+            return;
+        }
 
-    if (!nameRegex.test(fullname)) {
-        alert("Enter a valid Full Name.");
-        return;
-    }
+        if (!/^[A-Za-z0-9_]{4,20}$/.test(username)) {
+            alert("Username must contain 4-20 letters, numbers or underscore.");
+            return;
+        }
 
-    // ===============================
-    // Username
-    // ===============================
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+            alert("Enter a valid Email Address.");
+            return;
+        }
 
-    const userRegex = /^[A-Za-z0-9_]{4,20}$/;
+        if (!/^[6-9]\d{9}$/.test(mobile)) {
+            alert("Enter a valid 10-digit Mobile Number.");
+            return;
+        }
 
-    if (!userRegex.test(username)) {
-        alert("Username must contain 4-20 letters, numbers or underscore.");
-        return;
-    }
+        const passwordRegex =
+            /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@#$%^&+=!]).{8,}$/;
 
-    // ===============================
-    // Email
-    // ===============================
+        if (!passwordRegex.test(password)) {
+            alert(
+                "Password must contain:\n" +
+                "Minimum 8 characters\n" +
+                "One uppercase letter\n" +
+                "One lowercase letter\n" +
+                "One number\n" +
+                "One special character"
+            );
+            return;
+        }
 
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (password !== confirmPassword) {
+            alert("Passwords do not match.");
+            return;
+        }
 
-    if (!emailRegex.test(email)) {
-        alert("Enter a valid Email Address.");
-        return;
-    }
+        if (!gender) {
+            alert("Please select Gender.");
+            return;
+        }
 
-    // ===============================
-    // Mobile Number
-    // ===============================
+        if (!dob) {
+            alert("Select Date of Birth.");
+            return;
+        }
 
-    const mobileRegex = /^[6-9]\d{9}$/;
+        const birthDate = new Date(dob);
+        const today = new Date();
 
-    if (!mobileRegex.test(mobile)) {
-        alert("Enter a valid 10-digit Mobile Number.");
-        return;
-    }
+        let age = today.getFullYear() - birthDate.getFullYear();
 
-    // ===============================
-    // Password Validation
-    // ===============================
+        const month = today.getMonth() - birthDate.getMonth();
 
-    const passwordRegex =
-        /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@#$%^&+=!]).{8,}$/;
+        if (
+            month < 0 ||
+            (month === 0 && today.getDate() < birthDate.getDate())
+        ) {
+            age--;
+        }
 
-    if (!passwordRegex.test(password)) {
+        if (age < 18) {
+            alert("User must be at least 18 years old.");
+            return;
+        }
 
-        alert(
-            "Password must contain:\n\n" +
-            "• Minimum 8 characters\n" +
-            "• One uppercase letter\n" +
-            "• One lowercase letter\n" +
-            "• One number\n" +
-            "• One special character"
+        if (address.length < 10) {
+            alert("Please enter a valid Address.");
+            return;
+        }
+
+        if (!question) {
+            alert("Please select a Security Question.");
+            return;
+        }
+
+        if (answer.length < 3) {
+            alert("Please enter a valid Security Answer.");
+            return;
+        }
+
+        // Submit actual form data to RegisterServlet
+        HTMLFormElement.prototype.submit.call(form);
+    });
+
+    // Reset confirmation
+    form.addEventListener("reset", function (e) {
+
+        const confirmReset = confirm(
+            "Are you sure you want to clear all fields?"
         );
 
-        return;
-    }
+        if (!confirmReset) {
+            e.preventDefault();
+        }
+    });
 
-    // ===============================
-    // Confirm Password
-    // ===============================
+    // Show password while focused
+    const password = document.getElementById("password");
+    const confirmPassword = document.getElementById("confirmPassword");
 
-    if (password !== confirmPassword) {
-        alert("Passwords do not match.");
-        return;
-    }
+    password.addEventListener("focus", () => {
+        password.type = "text";
+    });
 
-    // ===============================
-    // Gender
-    // ===============================
+    password.addEventListener("blur", () => {
+        password.type = "password";
+    });
 
-    if (gender === "") {
-        alert("Please select Gender.");
-        return;
-    }
+    confirmPassword.addEventListener("focus", () => {
+        confirmPassword.type = "text";
+    });
 
-    // ===============================
-    // Date of Birth
-    // ===============================
-
-    if (dob === "") {
-        alert("Select Date of Birth.");
-        return;
-    }
-
-    const birthDate = new Date(dob);
-    const today = new Date();
-
-    let age = today.getFullYear() - birthDate.getFullYear();
-
-    const month = today.getMonth() - birthDate.getMonth();
-
-    if (
-        month < 0 ||
-        (month === 0 && today.getDate() < birthDate.getDate())
-    ) {
-        age--;
-    }
-
-    if (age < 18) {
-        alert("User must be at least 18 years old.");
-        return;
-    }
-
-    // ===============================
-    // Address
-    // ===============================
-
-    if (address.length < 10) {
-        alert("Please enter a valid Address.");
-        return;
-    }
-
-    // ===============================
-    // Security Question
-    // ===============================
-
-    if (question === "") {
-        alert("Please select a Security Question.");
-        return;
-    }
-
-    // ===============================
-    // Security Answer
-    // ===============================
-
-    if (answer.length < 3) {
-        alert("Please enter a valid Security Answer.");
-        return;
-    }
-
-    // ===============================
-    // Success
-    // ===============================
-
-   alert("Registration Successful!");
-         form.submit();
-
-    // Save user data in Local Storage (Demo)
-
-    const user = {
-
-        fullname,
-        username,
-        email,
-        mobile,
-        password,
-        gender,
-        dob,
-        address,
-        question,
-        answer
-
-    };
-
-   
+    confirmPassword.addEventListener("blur", () => {
+        confirmPassword.type = "password";
+    });
 
 });
 
-// ===============================
-// Reset Confirmation
-// ===============================
-
-form.addEventListener("reset", function () {
-
-    const confirmReset = confirm(
-        "Are you sure you want to clear all fields?"
-    );
-
-    if (!confirmReset) {
-        event.preventDefault();
-    }
-
-});
-
-// ===============================
-// Show Password
-// ===============================
-
-const password = document.getElementById("password");
-const confirmPassword = document.getElementById("confirmPassword");
-
-password.addEventListener("focus", () => {
-    password.type = "text";
-});
-
-password.addEventListener("blur", () => {
-    password.type = "password";
-});
-
-confirmPassword.addEventListener("focus", () => {
-    confirmPassword.type = "text";
-});
-
-confirmPassword.addEventListener("blur", () => {
-    confirmPassword.type = "password";
-});
+console.log("V-GRT Registration Module Loaded Successfully.");
