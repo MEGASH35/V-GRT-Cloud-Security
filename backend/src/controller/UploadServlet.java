@@ -1,7 +1,9 @@
+
 package controller;
 
 import java.io.File;
 import java.io.IOException;
+import java.io.InputStream;
 import java.util.UUID;
 
 import dao.FileDAO;
@@ -14,18 +16,17 @@ import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 import jakarta.servlet.http.Part;
 import model.FileInfo;
+import util.CloudinaryService;
 
 @WebServlet("/UploadServlet")
 @MultipartConfig(
     fileSizeThreshold = 1024 * 1024,
-    maxFileSize = 1024 * 1024 * 50,
-    maxRequestSize = 1024 * 1024 * 100
+    maxFileSize = 1024L * 1024 * 50,
+    maxRequestSize = 1024L * 1024 * 55
 )
 public class UploadServlet extends HttpServlet {
 
     private static final long serialVersionUID = 1L;
-
-    private static final String UPLOAD_DIR = "uploads";
 
     @Override
     protected void doPost(
@@ -33,138 +34,124 @@ public class UploadServlet extends HttpServlet {
             HttpServletResponse response)
             throws ServletException, IOException {
 
+        String uploadedPublicId = null;
+
         try {
 
             HttpSession session =
-                    request.getSession(false);
+                request.getSession(false);
 
             if (session == null) {
-
                 response.sendRedirect(
-                        request.getContextPath()
-                        + "/login.html");
-
+                    request.getContextPath() + "/login.html"
+                );
                 return;
             }
 
-            Part filePart =
-                    request.getPart("file");
+            Part filePart = request.getPart("file");
 
             if (filePart == null
+                    || filePart.getSize() == 0
                     || filePart.getSubmittedFileName() == null
-                    || filePart.getSubmittedFileName().isEmpty()) {
+                    || filePart.getSubmittedFileName().trim().isEmpty()) {
 
-                response.getWriter()
-                        .println("No file selected");
-
+                response.sendRedirect(
+                    request.getContextPath()
+                    + "/upload.html?status=nofile"
+                );
                 return;
-            }
-
-            String uploadPath =
-                    getServletContext().getRealPath("")
-                    + File.separator
-                    + UPLOAD_DIR;
-
-            File uploadDir =
-                    new File(uploadPath);
-
-            if (!uploadDir.exists()) {
-
-                uploadDir.mkdirs();
             }
 
             String originalFileName =
-                    new File(
-                            filePart.getSubmittedFileName()
-                    ).getName();
+                new File(
+                    filePart.getSubmittedFileName()
+                ).getName();
 
             String extension = "";
 
-            int dot =
-                    originalFileName.lastIndexOf('.');
+            int dot = originalFileName.lastIndexOf('.');
 
             if (dot > 0) {
-
                 extension =
-                        originalFileName.substring(dot);
+                    originalFileName.substring(dot);
             }
 
             String uniqueFileName =
-                    UUID.randomUUID().toString()
-                    + extension;
-
-            String filePath =
-                    uploadPath
-                    + File.separator
-                    + uniqueFileName;
-
-            filePart.write(filePath);
-
-            String fileType =
-                    filePart.getContentType();
+                UUID.randomUUID().toString() + extension;
 
             String owner =
-                    (String) session.getAttribute(
-                            "username"
-                    );
+                (String) session.getAttribute("username");
 
-            if (owner == null ||
-                owner.trim().isEmpty()) {
-
-                owner = "Unknown";
+            if (owner == null || owner.trim().isEmpty()) {
+                response.sendRedirect(
+                    request.getContextPath() + "/login.html"
+                );
+                return;
             }
 
-            FileInfo file =
-                    new FileInfo();
+            byte[] fileData;
 
-            file.setFileName(
-                    uniqueFileName);
+            try (InputStream input =
+                    filePart.getInputStream()) {
 
-            file.setOriginalName(
-                    originalFileName);
+                fileData = input.readAllBytes();
+            }
 
-            file.setFilePath(
-                    filePath);
+            // Upload actual file to Cloudinary
+            uploadedPublicId =
+                CloudinaryService.upload(
+                    fileData,
+                    uniqueFileName
+                );
 
-            file.setFileType(
-                    fileType);
+            FileInfo file = new FileInfo();
 
-            file.setOwner(
-                    owner);
+            file.setFileName(uniqueFileName);
+            file.setOriginalName(originalFileName);
 
-            FileDAO dao =
-                    new FileDAO();
+            // Store Cloudinary public ID in existing file_path column
+            file.setFilePath(uploadedPublicId);
+
+            file.setFileType(filePart.getContentType());
+            file.setFileSize(filePart.getSize());
+            file.setOwner(owner);
 
             boolean saved =
-                    dao.saveFile(file);
+                new FileDAO().saveFile(file);
 
-            if (saved) {
+            if (!saved) {
 
-                System.out.println(
-                        "UPLOAD SUCCESS");
-
-                response.sendRedirect(
-                        request.getContextPath()
-                        + "/upload.html?status=success");
-
-            } else {
-
-                System.out.println(
-                        "DATABASE SAVE FAILED");
+                // Remove Cloudinary file if database save fails
+                CloudinaryService.delete(uploadedPublicId);
 
                 response.sendRedirect(
-                        request.getContextPath()
-                        + "/upload.html?status=failed");
+                    request.getContextPath()
+                    + "/upload.html?status=failed"
+                );
+                return;
             }
+
+            response.sendRedirect(
+                request.getContextPath()
+                + "/upload.html?status=success"
+            );
 
         } catch (Exception e) {
 
             e.printStackTrace();
 
-            response.getWriter()
-                    .println(
-                            "Upload Error : "
-                            + e.getMessage());
+            if (uploadedPublicId != null) {
+                try {
+                    CloudinaryService.delete(uploadedPublicId);
+                } catch (Exception deleteError) {
+                    deleteError.printStackTrace();
+                }
+            }
+
+            response.sendRedirect(
+                request.getContextPath()
+                + "/upload.html?status=failed"
+            );
         }
     }
 }
