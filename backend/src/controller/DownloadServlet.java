@@ -34,7 +34,6 @@ public class DownloadServlet extends HttpServlet {
 
         HttpSession session = request.getSession(false);
 
-        // 1. Check login
         if (session == null) {
             response.sendRedirect(
                 request.getContextPath() + "/login.html"
@@ -52,14 +51,10 @@ public class DownloadServlet extends HttpServlet {
             return;
         }
 
-        // 2. Validate file ID
         String idParam = request.getParameter("id");
 
         if (idParam == null || idParam.trim().isEmpty()) {
-            response.sendError(
-                HttpServletResponse.SC_BAD_REQUEST,
-                "Invalid File ID"
-            );
+            response.sendError(400, "Invalid File ID");
             return;
         }
 
@@ -73,7 +68,7 @@ public class DownloadServlet extends HttpServlet {
             String publicId;
             String fileType;
 
-            // 3. Get file details from TiDB
+            // 1. Get file information
             String fileSql =
                 "SELECT original_name, file_path, file_type " +
                 "FROM files WHERE id=?";
@@ -88,32 +83,23 @@ public class DownloadServlet extends HttpServlet {
                 try (ResultSet rs = ps.executeQuery()) {
 
                     if (!rs.next()) {
-                        response.sendError(
-                            HttpServletResponse.SC_NOT_FOUND,
-                            "File not found in database"
-                        );
+                        response.sendError(404, "File not found");
                         return;
                     }
 
-                    originalName =
-                        rs.getString("original_name");
-
-                    publicId =
-                        rs.getString("file_path");
-
-                    fileType =
-                        rs.getString("file_type");
+                    originalName = rs.getString("original_name");
+                    publicId = rs.getString("file_path");
+                    fileType = rs.getString("file_type");
                 }
             }
 
-            // 4. Check whether the file has an approved request
+            // 2. Check approval
             String approvalSql =
                 "SELECT id FROM access_requests " +
                 "WHERE file_id=? AND username=? " +
-                "AND request_status='Approved' " +
-                "LIMIT 1";
+                "AND request_status='Approved' LIMIT 1";
 
-            boolean approved = false;
+            boolean approved;
 
             try (
                 Connection con = DBConnection.getConnection();
@@ -130,13 +116,12 @@ public class DownloadServlet extends HttpServlet {
 
             if (!approved) {
                 response.sendError(
-                    HttpServletResponse.SC_FORBIDDEN,
-                    "Access request has not been approved"
+                    403, "Access request not approved"
                 );
                 return;
             }
 
-            // 5. Check successful security-key verification
+            // 3. Check security-key verification
             Object verifiedFile =
                 session.getAttribute("verifiedFileId");
 
@@ -144,73 +129,93 @@ public class DownloadServlet extends HttpServlet {
                     || ((Integer) verifiedFile) != fileId) {
 
                 response.sendError(
-                    HttpServletResponse.SC_FORBIDDEN,
-                    "Please verify your security key first"
+                    403, "Please verify your security key first"
                 );
                 return;
             }
 
-            // 6. Confirm a security key exists
+            // 4. Check stored key
             String storedKey =
                 new KeyDAO().getKeyByFileId(fileId);
 
             if (storedKey == null || storedKey.trim().isEmpty()) {
-                response.sendError(
-                    HttpServletResponse.SC_FORBIDDEN,
-                    "Security key not found"
-                );
+                response.sendError(403, "Security key not found");
                 return;
             }
 
-            // 7. Check Cloudinary public ID
+            // 5. Validate Cloudinary public ID
             if (publicId == null
                     || publicId.trim().isEmpty()
                     || publicId.startsWith("/")) {
 
                 response.sendError(
-                    HttpServletResponse.SC_NOT_FOUND,
+                    404,
                     "Old local-storage file. Please upload it again."
                 );
                 return;
             }
 
-            // 8. Generate signed Cloudinary download URL
+            // 6. Generate signed download URL
             String downloadUrl =
                 CloudinaryService.getDownloadUrl(publicId);
 
             getServletContext().log(
-                "Starting Cloudinary download for file ID: " + fileId
+                "========== CLOUDINARY DOWNLOAD =========="
             );
 
+            getServletContext().log(
+                "File ID: " + fileId
+            );
+
+            getServletContext().log(
+                "Public ID: " + publicId
+            );
+
+            // Never log the signed URL because it contains
+            // authentication information.
+
+            URL url = new URL(downloadUrl);
+
             connection =
-                (HttpURLConnection)
-                new URL(downloadUrl).openConnection();
+                (HttpURLConnection) url.openConnection();
 
             connection.setRequestMethod("GET");
             connection.setConnectTimeout(15000);
             connection.setReadTimeout(60000);
 
+            connection.setInstanceFollowRedirects(true);
+
             int status = connection.getResponseCode();
 
-            // 9. Log actual Cloudinary errors
+            getServletContext().log(
+                "Cloudinary HTTP Status: " + status
+            );
+
+            // 7. Handle Cloudinary errors
             if (status != HttpURLConnection.HTTP_OK) {
 
                 String errorMessage = "";
 
-                try (InputStream errorStream =
-                        connection.getErrorStream()) {
+                InputStream errorStream =
+                    connection.getErrorStream();
 
-                    if (errorStream != null) {
+                if (errorStream != null) {
+
+                    try (InputStream input = errorStream) {
+
                         errorMessage = new String(
-                            errorStream.readAllBytes(),
+                            input.readAllBytes(),
                             StandardCharsets.UTF_8
                         );
                     }
                 }
 
                 getServletContext().log(
-                    "Cloudinary HTTP Status: " + status
-                    + " | Response: " + errorMessage
+                    "Cloudinary Error Response: " + errorMessage
+                );
+
+                getServletContext().log(
+                    "=========================================="
                 );
 
                 response.sendError(
@@ -222,7 +227,7 @@ public class DownloadServlet extends HttpServlet {
                 return;
             }
 
-            // 10. Send file to client
+            // 8. Send file to browser
             response.reset();
 
             response.setContentType(
@@ -266,33 +271,27 @@ public class DownloadServlet extends HttpServlet {
                 }
 
                 output.flush();
-
             }
 
-            getServletContext().log(
-                "File downloaded successfully. File ID: " + fileId
-            );
-
-            // Clear verification after download
             session.removeAttribute("verifiedFileId");
+
+            getServletContext().log(
+                "File downloaded successfully: " + fileId
+            );
 
         } catch (NumberFormatException e) {
 
-            response.sendError(
-                HttpServletResponse.SC_BAD_REQUEST,
-                "Invalid File ID"
-            );
+            response.sendError(400, "Invalid File ID");
 
         } catch (Exception e) {
 
             getServletContext().log(
-                "Download error: " + e.getMessage(),
-                e
+                "Download exception: " + e.getMessage(), e
             );
 
             if (!response.isCommitted()) {
                 response.sendError(
-                    HttpServletResponse.SC_INTERNAL_SERVER_ERROR,
+                    500,
                     "Download failed. Check Render logs."
                 );
             }
